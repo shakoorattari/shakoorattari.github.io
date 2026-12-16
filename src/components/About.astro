@@ -106,7 +106,7 @@ const maxEndorsements = Math.max(...endorsements.map((e) => e.count));
                 <div class="info-value">
                   {info.isLink ? (
                     <a
-                      href={`${info.linkPrefix}${info.value}`}
+                      href={info.href ?? `${info.linkPrefix}${info.value}`}
                       target={info.isExternal ? '_blank' : undefined}
                       rel="noopener noreferrer"
                     >

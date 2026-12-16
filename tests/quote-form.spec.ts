@@ -119,6 +119,7 @@ test('the WhatsApp message follows the form, and the email carries exactly the s
     subject: `Quote request: ${brief.project} (${brief.name})`,
     from_name: 'Portfolio Quote Request',
     botcheck: '',
+    'cf-turnstile-response': 'test-token',
   });
   expect(sent[0].access_key.length).toBeGreaterThan(10);
 });

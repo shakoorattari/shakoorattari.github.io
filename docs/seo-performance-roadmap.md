@@ -86,7 +86,8 @@ Accessibility findings the migration removed: near-invisible copy buttons (1.37:
 - [x] Font Awesome → inline SVG (`<Icon />`, build-time, no runtime cost)
 - [x] Inter: Latin-subset variable WOFF2, self-hosted, preloaded, with a metric-matched fallback; JetBrains Mono dropped
 - [x] `<Picture>` with AVIF / WebP, `srcset`, explicit dimensions; `fetchpriority="high"` on the hero photo only
-- [ ] Keep one résumé PDF and stop publishing the `.md` résumé (both PDFs and the `.md` are still in `public/assets/files/`)
+- [x] Keep one résumé PDF (the older, unlinked `Shakoor_Hussain_Resume.pdf` was removed on 2026-12-16)
+- [ ] Stop publishing the `.md` résumé (still in `public/assets/files/`, linked by "Download Full Resume" and named as the content source of truth in `CLAUDE.md`)
 - [ ] Size budgets in CI (e.g. JS ≤ 20 KB gzip, images ≤ 150 KB)
 
 ## Phase 3 — SEO ✅ (code) / 🟡 (accounts)
@@ -139,7 +140,7 @@ The site was fast and crawlable but invisible. This phase is mostly off-site wor
 
 ## Known issues
 
-1. **Turnstile is not enforced server-side.** `src/scripts/contact.ts` does not send the Turnstile token to Web3Forms, so the widget only disables the submit button in the browser; anyone can POST directly using the (public) access key. Fix: send `cf-turnstile-response` and enable Turnstile verification in the Web3Forms dashboard. (Behaviour was deliberately preserved in the migration.)
+1. **Turnstile is not enforced server-side until it is switched on in Web3Forms.** Since 2026-12-16 both forms send `cf-turnstile-response` with every submission. Until Turnstile verification is enabled in the Web3Forms dashboard (with this site's Turnstile secret), the widget still only disables the submit button in the browser and anyone can POST directly using the (public) access key.
 2. **`ssl/server.key` remains in git history.** It was a localhost development certificate for the Angular dev server and is no longer used, so there is nothing to rotate — but it can't be removed from history without a rewrite.
 3. **Résumé files are public.** `public/assets/files/ShakoorHussain_Resume.md` contains the phone number and email in plain text and is downloadable (unchanged from before).
 4. **Lighthouse results are lab-only.** Confirm with field data once the site has been live for a few weeks.

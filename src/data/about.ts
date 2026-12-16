@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import wesBadge from '../assets/wes-iaq-badge.png';
+import { site } from './site';
 
 // Content for the About section. Icons use the "<set>:<name>" form understood by <Icon />.
 
@@ -26,6 +27,8 @@ export interface PersonalInfo {
   icon: string;
   isLink: boolean;
   linkPrefix?: string;
+  /** Full link target, when `linkPrefix + value` would not be a valid URL (a phone number with spaces). */
+  href?: string;
   isExternal?: boolean;
 }
 
@@ -46,10 +49,10 @@ export const personalInfo: PersonalInfo[] = [
   },
   {
     label: 'Phone',
-    value: '+971 50 806 6735',
+    value: site.phoneDisplay,
     icon: 'fa6-solid:phone',
     isLink: true,
-    linkPrefix: 'tel:+',
+    href: `tel:${site.phone}`,
     isExternal: false,
   },
   {

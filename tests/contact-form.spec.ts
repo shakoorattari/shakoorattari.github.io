@@ -94,7 +94,7 @@ test.describe('submission', () => {
     await expect(toast(page)).toHaveClass(/success/);
     await expect(page.locator('#contact-toast .toast-text')).toHaveText('Sent!');
     expect(sent).toHaveLength(1);
-    expect(sent[0]).toMatchObject({ ...validMessage, botcheck: '' });
+    expect(sent[0]).toMatchObject({ ...validMessage, botcheck: '', 'cf-turnstile-response': 'test-token' });
     expect(sent[0].access_key.length).toBeGreaterThan(10);
     expect(sent[0].from_name).toBeTruthy();
 

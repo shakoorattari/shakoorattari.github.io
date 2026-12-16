@@ -73,3 +73,10 @@ test('the skip link is the first focusable element and reaches <main>', async ({
   await expect(page).toHaveURL(/#main$/);
   await expect(page.locator('main#main')).toHaveCount(1);
 });
+
+test('every tel: link on the home page is a dialable number', async ({ page }) => {
+  await page.goto('/');
+  const hrefs = await page.locator('a[href^="tel:"]').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
+  expect(hrefs.length).toBeGreaterThan(0);
+  for (const href of hrefs) expect(href).toMatch(/^tel:\+\d{8,15}$/);
+});
