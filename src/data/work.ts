@@ -318,6 +318,61 @@ export const work: WorkItem[] = [
       'A Python program that reads the webcam, tracks both hands with MediaPipe and OpenCV, shows which fingers are raised and recognises an open hand, a fist and a peace sign.',
     tags: ['Python', 'MediaPipe', 'OpenCV', 'MIT licence'],
   },
+  {
+    slug: 'vulscan',
+    name: 'Vulscan',
+    kind: 'project',
+    label: 'Open-source tool · Application security',
+    repo: 'https://github.com/shakoorattari/vulscan',
+    icon: 'fa6-solid:shield-halved',
+    blurb:
+      "A vulnerability scanner for on-premises Azure DevOps Server: it finds the repositories, builds a CycloneDX software bill of materials for their npm and NuGet packages and checks each package against Google's OSV.dev database, with an Angular dashboard for the reports.",
+    tags: ['.NET 10', 'Angular', 'OSV.dev', 'CycloneDX', 'MIT licence'],
+  },
+  {
+    slug: 'family-safety',
+    name: 'Family Safety API',
+    kind: 'project',
+    label: 'Own project · Backend architecture',
+    repo: 'https://github.com/shakoorattari/FamilySafety',
+    icon: 'fa6-solid:people-roof',
+    blurb:
+      'A .NET 10 Web API in Clean Architecture layers, with CQRS through MediatR: family groups joined by invite code, location updates and history, geofences and SOS alerts, plus unit and integration test projects.',
+    tags: ['.NET 10', 'ASP.NET Core', 'Clean Architecture', 'MediatR', 'EF Core'],
+  },
+  {
+    slug: 'md2pdf-mermaid',
+    name: 'md2pdf-mermaid',
+    kind: 'project',
+    label: 'Open-source tool · Developer tooling',
+    repo: 'https://github.com/shakoorattari/md-to-pdf',
+    icon: 'fa6-solid:file-pdf',
+    blurb:
+      "A Node.js command-line tool and library that turns Markdown with Mermaid diagrams into PDFs, including Azure DevOps wiki's :::mermaid blocks, with convert, batch and watch commands.",
+    tags: ['TypeScript', 'Node.js', 'Puppeteer', 'Mermaid', 'MIT licence'],
+  },
+  {
+    slug: 'strand-tv',
+    name: 'Strand TV',
+    kind: 'project',
+    label: 'Own project · Web and Android TV app',
+    repo: 'https://github.com/shakoorattari/tv',
+    icon: 'fa6-solid:tv',
+    blurb:
+      "A TV-friendly video library for children's channels: an installable web app with an in-browser editor, offline saving on each device and optional Google sign-in with Firebase sync, plus a signed Android TV app.",
+    tags: ['JavaScript', 'Installable web app', 'Firebase', 'Android TV', 'MIT licence'],
+  },
+  {
+    slug: 'maths-worksheets',
+    name: 'Maths Worksheets',
+    kind: 'project',
+    label: 'Own project · Education',
+    repo: 'https://github.com/shakoorattari/worksheets',
+    icon: 'fa6-solid:calculator',
+    blurb:
+      'Printable Grade 7 maths worksheets on decimals, map scale, ratios and data presentation, with answer keys, written in Markdown and turned into PDF and HTML by shell scripts.',
+    tags: ['Markdown', 'HTML', 'PDF', 'Shell scripts'],
+  },
 ];
 
 /** Entries that have their own page (and a sitemap entry). */

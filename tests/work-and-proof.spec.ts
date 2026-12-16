@@ -40,7 +40,15 @@ const linkItem = {
   name: 'HandGestureAI',
   repo: 'https://github.com/Attari-Home/HandGestureAI',
 };
-const cardCount = pageItems.length + 1;
+// Own projects added on 2026-12-16, also link-only cards.
+const moreLinkItems = [
+  'https://github.com/shakoorattari/vulscan',
+  'https://github.com/shakoorattari/FamilySafety',
+  'https://github.com/shakoorattari/md-to-pdf',
+  'https://github.com/shakoorattari/tv',
+  'https://github.com/shakoorattari/worksheets',
+];
+const cardCount = pageItems.length + 1 + moreLinkItems.length;
 
 test('the nav links to Work and ends with a Get a quote button that is current on the quote page', async ({ page }) => {
   await page.goto('/');
@@ -79,9 +87,9 @@ test('/work/ separates client websites from own projects, and labels each card',
   const clients = page.locator('section[aria-labelledby="clients-title"] .work-card');
   const projects = page.locator('section[aria-labelledby="projects-title"] .work-card');
   await expect(clients).toHaveCount(2);
-  await expect(projects).toHaveCount(4);
+  await expect(projects).toHaveCount(4 + moreLinkItems.length);
   await expect(clients.locator('.work-kind')).toHaveText(['Client project', 'Client project']);
-  await expect(projects.locator('.work-kind')).toHaveText(['Own project', 'Own project', 'Own project', 'Own project']);
+  await expect(projects.locator('.work-kind')).toHaveText(Array(4 + moreLinkItems.length).fill('Own project'));
 });
 
 test('the experiment has no page of its own: not routable, not in the sitemap, but listed in llms.txt', async ({
