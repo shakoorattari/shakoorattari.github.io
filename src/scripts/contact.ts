@@ -143,6 +143,8 @@ if (form) {
         name: clean(fields.name.value, 100),
         email: clean(fields.email.value, 150),
         message: clean(fields.message.value, 5000),
+        // Web3Forms verifies this server-side once Turnstile is enabled in its dashboard.
+        'cf-turnstile-response': token,
       },
       "Your message has been sent! I'll get back to you soon.",
     );

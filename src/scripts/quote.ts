@@ -184,6 +184,8 @@ if (form) {
         name: clean(fields.name.value, 100),
         email: clean(fields.email.value, 150),
         message: text,
+        // Web3Forms verifies this server-side once Turnstile is enabled in its dashboard.
+        'cf-turnstile-response': token,
       },
       "Your request has been sent! I'll reply within 24 hours.",
     );

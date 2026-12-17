@@ -29,6 +29,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Every page now loads a small script (about 2 KB gzipped) and carries the hidden chat window, so the Ask AI button can appear. It does nothing until a button is pressed.
 - `npm run check:seo` knows about separate sites served under this domain: links into `/ielts/` are not treated as broken, `robots.txt` must list their sitemap, and a page built into `dist/ielts/` (which would shadow the app) fails the check.
 
+### Fixed
+
+- The phone number in the About section's details linked to `tel:++971 50 806 6735`, which some phones will not dial. It now links to `tel:+971508066735`, like the other call links, and a test checks every `tel:` link on the home page.
+- The contact and quote forms now send the Cloudflare Turnstile token (`cf-turnstile-response`) to Web3Forms, so the check can be enforced on the server once Turnstile is enabled in the Web3Forms dashboard. Before, the widget only disabled the button in the browser.
+
+### Removed
+
+- `Shakoor_Hussain_Resume.pdf`, an older résumé that was published but not linked anywhere. `ShakoorHussain_Resume_V2.pdf` is the one the site links to.
+
 ## [1.5.1] - 2026-10-04
 
 ### Fixed
