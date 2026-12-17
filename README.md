@@ -6,6 +6,8 @@ Personal portfolio of **Shakoor Hussain Attari** — Lead Software Engineer, Ful
 
 A fast, static site built with [Astro](https://astro.build) and hosted on GitHub Pages, with ~2 KB of JavaScript. It has a single-page home (hero, about, services, skills, experience, case studies, contact) plus indexable pages for [services](https://shakoorattari.com/services/), [case studies](https://shakoorattari.com/projects/) and an articles section, all written to be found by people searching for a software engineer or for specific skills.
 
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/shakoorattari/shakoorattari.github.io?utm_source=readme&utm_medium=badge)
+
 ## Tech stack
 
 | Concern | Choice |
