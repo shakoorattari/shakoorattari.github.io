@@ -52,6 +52,10 @@ const fontCss =
 
 const build = getBuildInfo();
 const analytics = getAnalyticsConfig();
+const csp = contentSecurityPolicy({
+  googleAnalytics: analytics.ga.enabled,
+  cloudflareAnalytics: analytics.cloudflare,
+});
 const withContext = (node: object) => ({ '@context': 'https://schema.org', ...node });
 const personId = `${site.url}/#person`;
 const websiteId = `${site.url}/#website`;
@@ -100,7 +104,7 @@ const graph = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- GitHub Pages can't send security headers, so the policy rides in the page. See src/data/security.ts. -->
-    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={contentSecurityPolicy} />}
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
     <meta name="referrer" content={referrerPolicy} />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />

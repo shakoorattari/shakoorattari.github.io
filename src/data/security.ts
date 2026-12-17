@@ -31,31 +31,44 @@ const thirdParty = {
   ],
 } as const;
 
-const directives: Record<string, string[]> = {
-  'default-src': ["'self'"],
-  'base-uri': ["'self'"],
-  'object-src': ["'none'"],
-  'script-src': ["'self'", "'unsafe-inline'", thirdParty.turnstile, thirdParty.cloudflareBeacon, thirdParty.googleTag],
-  'style-src': ["'self'", "'unsafe-inline'"],
-  'img-src': ["'self'", 'data:', ...thirdParty.googleCollectors],
-  'font-src': ["'self'", 'data:'],
-  'connect-src': [
-    "'self'",
-    thirdParty.forms,
-    thirdParty.turnstile,
-    thirdParty.cloudflareCollector,
-    ...thirdParty.googleCollectors,
-  ],
-  'frame-src': [thirdParty.turnstile],
-  'form-action': ["'self'", thirdParty.forms],
-  'manifest-src': ["'self'"],
-  'worker-src': ["'self'"],
-};
+/** Which optional third parties this build ships; a host is only allowed when its feature is on. */
+export interface PolicyOptions {
+  googleAnalytics: boolean;
+  cloudflareAnalytics: boolean;
+}
 
 /** The Content-Security-Policy value, one directive after another. */
-export const contentSecurityPolicy = Object.entries(directives)
-  .map(([name, sources]) => `${name} ${sources.join(' ')}`)
-  .join('; ');
+export function contentSecurityPolicy({ googleAnalytics, cloudflareAnalytics }: PolicyOptions): string {
+  const google = googleAnalytics ? thirdParty.googleCollectors : [];
+  const directives: Record<string, string[]> = {
+    'default-src': ["'self'"],
+    'base-uri': ["'self'"],
+    'object-src': ["'none'"],
+    'script-src': [
+      "'self'",
+      "'unsafe-inline'",
+      thirdParty.turnstile,
+      ...(cloudflareAnalytics ? [thirdParty.cloudflareBeacon] : []),
+      ...(googleAnalytics ? [thirdParty.googleTag] : []),
+    ],
+    'style-src': ["'self'", "'unsafe-inline'"],
+    'img-src': ["'self'", 'data:', ...google],
+    'font-src': ["'self'", 'data:'],
+    'connect-src': [
+      "'self'",
+      thirdParty.forms,
+      thirdParty.turnstile,
+      ...(cloudflareAnalytics ? [thirdParty.cloudflareCollector] : []),
+      ...google,
+    ],
+    'frame-src': [thirdParty.turnstile],
+    'form-action': ["'self'", thirdParty.forms],
+    'manifest-src': ["'self'"],
+    'worker-src': ["'self'"],
+  };
+  const parts = Object.entries(directives).map(([name, sources]) => `${name} ${sources.join(' ')}`);
+  return parts.join('; ');
+}
 
 /** Full URL on clicks within the site; only the origin to other HTTPS sites; nothing to plain HTTP. */
 export const referrerPolicy = 'strict-origin-when-cross-origin';
