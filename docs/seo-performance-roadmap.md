@@ -113,6 +113,7 @@ GitHub Pages can't set headers, redirects or brotli. Cloudflare Pages is free, g
 - [ ] Move hosting; keep the custom domain
 - [ ] `_headers`: `cache-control: public, max-age=31536000, immutable` for `/_astro/*`; CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`
 - [ ] `_redirects` (real 301s in place of the meta-refresh pages) for the legacy URLs
+- [x] Meanwhile, on GitHub Pages: a Content-Security-Policy and a Referrer-Policy as `<meta>` tags (`src/data/security.ts`). Move the policy to `_headers` with the hosting, where it can add `frame-ancestors`
 
 ## Phase 5 — CI hygiene and quality gates 🟡
 

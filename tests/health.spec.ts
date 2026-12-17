@@ -80,3 +80,42 @@ test('every tel: link on the home page is a dialable number', async ({ page }) =
   expect(hrefs.length).toBeGreaterThan(0);
   for (const href of hrefs) expect(href).toMatch(/^tel:\+\d{8,15}$/);
 });
+
+for (const path of pages) {
+  test(`${path} carries the security policy before any script`, async ({ page }) => {
+    await page.goto(path);
+    const head = await page.locator('head > meta, head > script').evaluateAll((nodes) =>
+      nodes.map((node) => ({
+        tag: node.tagName.toLowerCase(),
+        httpEquiv: node.getAttribute('http-equiv'),
+        name: node.getAttribute('name'),
+        content: node.getAttribute('content'),
+      })),
+    );
+    const cspIndex = head.findIndex((node) => node.httpEquiv === 'Content-Security-Policy');
+    const firstScript = head.findIndex((node) => node.tag === 'script');
+    expect(cspIndex, 'Content-Security-Policy meta tag').toBeGreaterThan(-1);
+    expect(cspIndex, 'the policy only covers what comes after it').toBeLessThan(firstScript);
+
+    const policy = head[cspIndex].content ?? '';
+    for (const directive of ["default-src 'self'", "object-src 'none'", "base-uri 'self'", 'form-action']) {
+      expect(policy).toContain(directive);
+    }
+    expect(head.find((node) => node.name === 'referrer')?.content).toBe('strict-origin-when-cross-origin');
+  });
+}
+
+test('the security policy blocks a script from a host it does not list', async ({ page }) => {
+  await page.goto('/');
+  const blocked = await page.evaluate(
+    () =>
+      new Promise<string>((resolve) => {
+        document.addEventListener('securitypolicyviolation', (event) => resolve(event.blockedURI), { once: true });
+        const script = document.createElement('script');
+        script.src = 'https://example.com/not-allowed.js';
+        document.head.append(script);
+        setTimeout(() => resolve('not blocked'), 3000);
+      }),
+  );
+  expect(blocked).toContain('example.com');
+});
