@@ -2,6 +2,7 @@
 import '../styles/global.scss';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import { site, tracking } from '../data/site';
+import { contentSecurityPolicy, referrerPolicy } from '../data/security';
 import { lastModified } from '../lib/lastmod';
 import { getBuildInfo } from '../lib/version';
 import { getAnalyticsConfig } from '../lib/analytics';
@@ -51,6 +52,10 @@ const fontCss =
 
 const build = getBuildInfo();
 const analytics = getAnalyticsConfig();
+const csp = contentSecurityPolicy({
+  googleAnalytics: analytics.ga.enabled,
+  cloudflareAnalytics: analytics.cloudflare,
+});
 const withContext = (node: object) => ({ '@context': 'https://schema.org', ...node });
 const personId = `${site.url}/#person`;
 const websiteId = `${site.url}/#website`;
@@ -98,6 +103,9 @@ const graph = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- GitHub Pages can't send security headers, so the policy rides in the page. See src/data/security.ts. -->
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <meta name="referrer" content={referrerPolicy} />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
